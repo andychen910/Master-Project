@@ -7,7 +7,7 @@ import json
 import pandas as pd
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "dataset"
 OUT = Path(__file__).resolve().parent / "output"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -22,7 +22,7 @@ STATE_FILES = {
     "OH": "OHSTHPI.csv",
     "TX": "TXSTHPI.csv",
 }
-FRED_COLUMNS = ["CPIAUCSL", "FEDFUNDS", "GS10", "HOUST", "PERMIT", "PAYEMS"]
+FRED_COLUMNS = ["CPIAUCSL", "FEDFUNDS", "GS10", "HOUST", "PERMIT", "PAYEMS", "UNRATE"]
 
 
 def quarter_period(values):
@@ -124,6 +124,8 @@ def main():
         "national_first_quarter": str(national["quarter"].min()),
         "national_last_quarter": str(national["quarter"].max()),
         "panel_rows": int(len(panel)),
+        "analysis_sample_start": "1987Q1",
+        "analysis_panel_rows_1987_onward": int((panel["quarter"] >= pd.Period("1987Q1", freq="Q")).sum()),
         "panel_states": sorted(panel["state"].unique().tolist()),
         "all_expected_states_present": expected_states.issubset(set(panel["state"].unique())),
         "duplicate_state_quarters": int(panel.duplicated(["state", "quarter"]).sum()),

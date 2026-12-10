@@ -1,9 +1,12 @@
 # Data preparation
 
-Run from any directory with Python, pandas, and numpy installed:
+Run from the repository root with the packages in
+`2026 Fall/data_prep/requirements.txt` installed:
 
 ```sh
-python3 data_prep/prepare_data.py
+python3 "2026 Fall/data_prep/prepare_data.py"
+python3 "2026 Fall/data_prep/prepare_monthly.py"
+python3 "2026 Fall/analysis/run_analysis.py"
 ```
 
 The script reads the March 2026 FRED-QD vintage and the seven FHFA state HPI
@@ -24,4 +27,11 @@ Outputs are written to `data_prep/output/`:
 
 The proposal's FRED-QD vintage is March 2026. Confirm the data coverage shown
 in the quality summary before finalizing the sample, since the local CSV may
-not contain observations through the end date stated in the proposal.
+not contain observations through the end date stated in the proposal. The
+monthly script creates joined FRED-MD and national HPI files, including
+year-over-year and month-over-month log growth. The analysis script estimates
+the monthly baseline and 6/12/18/24-month distributed-lag models, plus state
+fixed-effect and interaction models. Results and figures are saved under
+`2026 Fall/analysis/output/`. Estimates describe associations, not causal
+effects. State-clustered inference is fragile because only seven states are
+available.

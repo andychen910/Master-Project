@@ -6,12 +6,15 @@
     "GS10": 2,
     "HOUST": 5,
     "PERMIT": 5,
-    "PAYEMS": 5
+    "PAYEMS": 5,
+    "UNRATE": 2
   },
   "national_rows": 268,
   "national_first_quarter": "1959Q1",
   "national_last_quarter": "2025Q4",
   "panel_rows": 1428,
+  "analysis_sample_start": "1987Q1",
+  "analysis_panel_rows_1987_onward": 1092,
   "panel_states": [
     "AZ",
     "CA",

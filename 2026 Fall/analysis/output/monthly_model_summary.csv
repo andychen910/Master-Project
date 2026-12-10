@@ -1,0 +1,9 @@
+model,formula,nobs,r_squared,adjusted_r_squared,aic,bic,covariance,lag_window_months,cumulative_rate_change_coefficient,cumulative_se,cumulative_ci_95_low,cumulative_ci_95_high
+monthly_baseline,hpi_log_growth_yoy ~ fedfunds_change + cpi_inflation_yoy + unrate_change + payems_growth_yoy + hpi_lag1,454,0.992430202326682,0.9923457179776495,651.9360377159867,676.6446209042348,"Newey-West HAC, 12 monthly lags",,,,,
+monthly_gs10_robustness,hpi_log_growth_yoy ~ gs10_change + cpi_inflation_yoy + unrate_change + payems_growth_yoy + hpi_lag1,454,0.992588338713951,0.992505619279955,642.3513121466348,667.0598953348829,"Newey-West HAC, 12 monthly lags",,,,,
+monthly_covid_interaction,hpi_log_growth_yoy ~ fedfunds_change * post_covid + cpi_inflation_yoy + unrate_change + payems_growth_yoy + hpi_lag1,454,0.9930316022642159,0.9929222327930265,618.3534540005185,651.2982315848493,"Newey-West HAC, 12 monthly lags",,,,,
+monthly_mom_robustness,hpi_log_growth_mom ~ fedfunds_change + cpi_inflation_yoy + unrate_change + payems_growth_yoy + hpi_log_growth_mom.shift(1),454,0.8112079589280177,0.8091009048981964,208.1954812285005,232.9040644167486,"Newey-West HAC, 12 monthly lags",,,,,
+distributed_lag_6m,,454,0.9926187599167641,,652.4840319962469,701.9011983727431,"Newey-West HAC, 6 monthly lags",6.0,-0.42762036953800425,0.5353821380106235,-1.4769693600388263,0.6217286209628177
+distributed_lag_12m,,454,0.9927052116197737,,659.1352379059322,733.2609874706765,"Newey-West HAC, 12 monthly lags",12.0,-0.4744217821796071,0.7101418893731531,-1.8662998853509871,0.917456320991773
+distributed_lag_18m,,448,0.9930086862465578,,648.1818264753249,746.6968640532846,"Newey-West HAC, 18 monthly lags",18.0,-0.9951655465911668,0.781421007206287,-2.5267507207154893,0.5364196275331556
+distributed_lag_24m,,442,0.9933480294796447,,634.5706786097467,757.3099750720776,"Newey-West HAC, 24 monthly lags",24.0,-1.5081692673269658,0.8244465067801456,-3.124084420616051,0.10774588596211965

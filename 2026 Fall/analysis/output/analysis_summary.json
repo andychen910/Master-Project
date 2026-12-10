@@ -1,0 +1,184 @@
+{
+  "monthly_models": [
+    {
+      "model": "monthly_baseline",
+      "formula": "hpi_log_growth_yoy ~ fedfunds_change + cpi_inflation_yoy + unrate_change + payems_growth_yoy + hpi_lag1",
+      "nobs": 454,
+      "r_squared": 0.992430202326682,
+      "adjusted_r_squared": 0.9923457179776495,
+      "aic": 651.9360377159867,
+      "bic": 676.6446209042348,
+      "covariance": "Newey-West HAC, 12 monthly lags"
+    },
+    {
+      "model": "monthly_gs10_robustness",
+      "formula": "hpi_log_growth_yoy ~ gs10_change + cpi_inflation_yoy + unrate_change + payems_growth_yoy + hpi_lag1",
+      "nobs": 454,
+      "r_squared": 0.992588338713951,
+      "adjusted_r_squared": 0.992505619279955,
+      "aic": 642.3513121466348,
+      "bic": 667.0598953348829,
+      "covariance": "Newey-West HAC, 12 monthly lags"
+    },
+    {
+      "model": "monthly_covid_interaction",
+      "formula": "hpi_log_growth_yoy ~ fedfunds_change * post_covid + cpi_inflation_yoy + unrate_change + payems_growth_yoy + hpi_lag1",
+      "nobs": 454,
+      "r_squared": 0.9930316022642159,
+      "adjusted_r_squared": 0.9929222327930265,
+      "aic": 618.3534540005185,
+      "bic": 651.2982315848493,
+      "covariance": "Newey-West HAC, 12 monthly lags"
+    },
+    {
+      "model": "monthly_mom_robustness",
+      "formula": "hpi_log_growth_mom ~ fedfunds_change + cpi_inflation_yoy + unrate_change + payems_growth_yoy + hpi_log_growth_mom.shift(1)",
+      "nobs": 454,
+      "r_squared": 0.8112079589280177,
+      "adjusted_r_squared": 0.8091009048981964,
+      "aic": 208.1954812285005,
+      "bic": 232.9040644167486,
+      "covariance": "Newey-West HAC, 12 monthly lags"
+    }
+  ],
+  "monthly_distributed_lag_models": [
+    {
+      "model": "distributed_lag_6m",
+      "lag_window_months": 6,
+      "nobs": 454,
+      "r_squared": 0.9926187599167641,
+      "aic": 652.4840319962469,
+      "bic": 701.9011983727431,
+      "cumulative_rate_change_coefficient": -0.42762036953800425,
+      "cumulative_se": 0.5353821380106235,
+      "cumulative_ci_95_low": -1.4769693600388263,
+      "cumulative_ci_95_high": 0.6217286209628177,
+      "covariance": "Newey-West HAC, 6 monthly lags"
+    },
+    {
+      "model": "distributed_lag_12m",
+      "lag_window_months": 12,
+      "nobs": 454,
+      "r_squared": 0.9927052116197737,
+      "aic": 659.1352379059322,
+      "bic": 733.2609874706765,
+      "cumulative_rate_change_coefficient": -0.4744217821796071,
+      "cumulative_se": 0.7101418893731531,
+      "cumulative_ci_95_low": -1.8662998853509871,
+      "cumulative_ci_95_high": 0.917456320991773,
+      "covariance": "Newey-West HAC, 12 monthly lags"
+    },
+    {
+      "model": "distributed_lag_18m",
+      "lag_window_months": 18,
+      "nobs": 448,
+      "r_squared": 0.9930086862465578,
+      "aic": 648.1818264753249,
+      "bic": 746.6968640532846,
+      "cumulative_rate_change_coefficient": -0.9951655465911668,
+      "cumulative_se": 0.781421007206287,
+      "cumulative_ci_95_low": -2.5267507207154893,
+      "cumulative_ci_95_high": 0.5364196275331556,
+      "covariance": "Newey-West HAC, 18 monthly lags"
+    },
+    {
+      "model": "distributed_lag_24m",
+      "lag_window_months": 24,
+      "nobs": 442,
+      "r_squared": 0.9933480294796447,
+      "aic": 634.5706786097467,
+      "bic": 757.3099750720776,
+      "cumulative_rate_change_coefficient": -1.5081692673269658,
+      "cumulative_se": 0.8244465067801456,
+      "cumulative_ci_95_low": -3.124084420616051,
+      "cumulative_ci_95_high": 0.10774588596211965,
+      "covariance": "Newey-West HAC, 24 monthly lags"
+    }
+  ],
+  "monthly_diagnostics": {
+    "monthly_baseline": {
+      "breusch_pagan_lm_pvalue": 1.7290182928483412e-05,
+      "ljung_box_12_pvalue": 2.4736344981308265e-165,
+      "note": "Reported as residual diagnostics; HAC covariance addresses heteroskedasticity and serial correlation in inference."
+    }
+  },
+  "panel_models": [
+    {
+      "model": "state_panel_common_rate",
+      "formula": "hpi_log_growth ~ fedfunds_change + cpi_inflation_yoy + unrate_change + payems_growth_yoy + hpi_lag1 + C(state)",
+      "nobs": 1064,
+      "states": 7,
+      "first_quarter": "1988Q1",
+      "last_quarter": "2025Q4",
+      "r_squared": 0.5613617996949269,
+      "adjusted_r_squared": 0.5567752785890754,
+      "aic": -6240.89682095012,
+      "bic": -6181.259332911301,
+      "covariance": "Clustered by state; only seven clusters, inference is fragile"
+    },
+    {
+      "model": "state_panel_rate_by_state",
+      "formula": "hpi_log_growth ~ fedfunds_change * C(state) + cpi_inflation_yoy + unrate_change + payems_growth_yoy + hpi_lag1 + C(state)",
+      "nobs": 1064,
+      "states": 7,
+      "first_quarter": "1988Q1",
+      "last_quarter": "2025Q4",
+      "r_squared": 0.5622051567973998,
+      "adjusted_r_squared": 0.5550899442405697,
+      "aic": -6230.944512420994,
+      "bic": -6141.488280362765,
+      "covariance": "Clustered by state; only seven clusters, inference is fragile"
+    },
+    {
+      "model": "state_panel_gs10_by_state",
+      "formula": "hpi_log_growth ~ gs10_change * C(state) + cpi_inflation_yoy + unrate_change + payems_growth_yoy + hpi_lag1 + C(state)",
+      "nobs": 1064,
+      "states": 7,
+      "first_quarter": "1988Q1",
+      "last_quarter": "2025Q4",
+      "r_squared": 0.5836410352841626,
+      "adjusted_r_squared": 0.5768742069857216,
+      "aic": -6284.36010222766,
+      "bic": -6194.903870169431,
+      "covariance": "Clustered by state; only seven clusters, inference is fragile"
+    },
+    {
+      "model": "state_panel_quarter_fe_interactions",
+      "formula": "hpi_log_growth ~ fedfunds_change * C(state) + hpi_lag1 + C(state) + C(quarter_fe)",
+      "nobs": 1064,
+      "states": 7,
+      "first_quarter": "1988Q1",
+      "last_quarter": "2025Q4",
+      "r_squared": 0.8750080884991759,
+      "adjusted_r_squared": 0.8522064494712169,
+      "aic": -7270.66997958721,
+      "bic": -6450.654519053448,
+      "covariance": "Clustered by state; quarter fixed effects absorb common macro main effects"
+    }
+  ],
+  "panel_data": {
+    "panel_rows": 1064,
+    "states": [
+      "AZ",
+      "CA",
+      "FL",
+      "IL",
+      "NY",
+      "OH",
+      "TX"
+    ],
+    "first_quarter": "1988Q1",
+    "last_quarter": "2025Q4",
+    "warning": "Only seven states are available for cluster-robust inference; treat p-values cautiously."
+  },
+  "interpretation": "Associational estimates; no causal identification strategy is implemented.",
+  "outputs": [
+    "monthly_model_summary.csv",
+    "monthly_model_coefficients.csv",
+    "monthly_distributed_lags.png",
+    "panel_model_summary.csv",
+    "panel_model_coefficients.csv",
+    "state_rate_slopes.csv",
+    "state_rate_slopes.png"
+  ]
+}

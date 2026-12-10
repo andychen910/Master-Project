@@ -1,0 +1,41 @@
+{
+  "fred_source": "2026-02-MD.csv",
+  "hpi_source": "CSUSHPINSA_MD.csv",
+  "fred_transform_codes": {
+    "FEDFUNDS": 2,
+    "GS10": 2,
+    "CPIAUCSL": 6,
+    "UNRATE": 2,
+    "PAYEMS": 5,
+    "HOUST": 4
+  },
+  "monthly_rows_all": 469,
+  "monthly_first": "1987-01",
+  "monthly_last": "2026-01",
+  "analysis_start": "1987-01",
+  "analysis_rows": 469,
+  "analysis_last": "2026-01",
+  "analysis_missing_values": {
+    "date": 0,
+    "FEDFUNDS": 0,
+    "FEDFUNDS_transformed": 0,
+    "GS10": 0,
+    "GS10_transformed": 0,
+    "CPIAUCSL": 1,
+    "CPIAUCSL_transformed": 3,
+    "UNRATE": 1,
+    "UNRATE_transformed": 2,
+    "PAYEMS": 0,
+    "PAYEMS_transformed": 0,
+    "HOUST": 1,
+    "HOUST_transformed": 1,
+    "CSUSHPINSA": 0,
+    "hpi_log_growth_yoy": 12,
+    "hpi_log_growth_mom": 1,
+    "month": 0
+  },
+  "duplicate_months": 0,
+  "first_available_hpi_month": "1987-01",
+  "primary_outcome": "hpi_log_growth_yoy",
+  "alternative_outcome": "hpi_log_growth_mom"
+}
