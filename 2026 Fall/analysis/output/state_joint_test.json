@@ -1,0 +1,10 @@
+{
+  "chi2": 4.237249414614635,
+  "df": 6,
+  "p_value": 0.644604735612625,
+  "quarters": 156,
+  "first": "1987Q1",
+  "last": "2025Q4",
+  "method": "Quarter-level HAC score covariance, Bartlett bandwidth 4; asymptotic over quarters, 7 states fixed",
+  "note": "Relative differences only; no common absolute rate effect identified. Common lag coefficient imposed. Inference conditional on model; assess sensitivity to bandwidth and specification."
+}

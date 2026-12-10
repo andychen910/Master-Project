@@ -176,6 +176,7 @@ def panel_models():
 
 
 def main():
+    raise RuntimeError("Legacy analysis is withdrawn: use research_questions.py; quarter fixed effects do not identify absolute rate slopes")
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         monthly, lags, diagnostics = monthly_models()

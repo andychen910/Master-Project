@@ -87,6 +87,7 @@ def fmt(value, digits=3):
 
 
 def main():
+    raise RuntimeError("Legacy presentation is withdrawn: use create_research_presentation.py after research_questions.py")
     prs = Presentation()
     prs.slide_width = Inches(13.33)
     prs.slide_height = Inches(7.5)

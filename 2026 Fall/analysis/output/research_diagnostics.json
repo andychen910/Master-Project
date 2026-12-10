@@ -1,0 +1,41 @@
+{
+  "baseline_sample": {
+    "start": "1988-02-01",
+    "end": "2025-09-01",
+    "n": 452
+  },
+  "breusch_pagan_p": 1.9775523833341263e-05,
+  "ljung_box_12_p": 3.3665900219232304e-164,
+  "adf": {
+    "hpi_log_growth_yoy": {
+      "n": 457,
+      "p_value": 0.12771049380067362,
+      "note": "unit-root null; descriptive diagnostic, not proof of stationarity"
+    },
+    "hpi_log_growth_mom": {
+      "n": 468,
+      "p_value": 0.005715234796564553,
+      "note": "unit-root null; descriptive diagnostic, not proof of stationarity"
+    },
+    "d_FEDFUNDS": {
+      "n": 468,
+      "p_value": 1.435623699730098e-05,
+      "note": "unit-root null; descriptive diagnostic, not proof of stationarity"
+    },
+    "yoy_CPIAUCSL": {
+      "n": 456,
+      "p_value": 0.005879065204512781,
+      "note": "unit-root null; descriptive diagnostic, not proof of stationarity"
+    },
+    "d_UNRATE": {
+      "n": 466,
+      "p_value": 9.986805506581733e-24,
+      "note": "unit-root null; descriptive diagnostic, not proof of stationarity"
+    },
+    "yoy_PAYEMS": {
+      "n": 457,
+      "p_value": 0.0009394094640505263,
+      "note": "unit-root null; descriptive diagnostic, not proof of stationarity"
+    }
+  }
+}

@@ -6,7 +6,8 @@ Run from the repository root with the packages in
 ```sh
 python3 "2026 Fall/data_prep/prepare_data.py"
 python3 "2026 Fall/data_prep/prepare_monthly.py"
-python3 "2026 Fall/analysis/run_analysis.py"
+python3 "2026 Fall/analysis/research_questions.py"
+python3 "2026 Fall/analysis/create_research_presentation.py"
 ```
 
 The script reads the March 2026 FRED-QD vintage and the seven FHFA state HPI
@@ -30,8 +31,8 @@ in the quality summary before finalizing the sample, since the local CSV may
 not contain observations through the end date stated in the proposal. The
 monthly script creates joined FRED-MD and national HPI files, including
 year-over-year and month-over-month log growth. The analysis script estimates
-the monthly baseline and 6/12/18/24-month distributed-lag models, plus state
-fixed-effect and interaction models. Results and figures are saved under
+the monthly baseline and 6/12/18/24-month distributed-lag models, plus
+state comparisons relative to Arizona with quarter effects. Results and figures are saved under
 `2026 Fall/analysis/output/`. Estimates describe associations, not causal
-effects. State-clustered inference is fragile because only seven states are
-available.
+effects. State comparisons use time-series HAC inference and depend on the
+model assumptions; see the analysis README for details.

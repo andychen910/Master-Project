@@ -1,0 +1,11 @@
+specification,estimate,ci_low,ci_high,n,start,end,outcome,rate,note
+lag_6,-0.4800657488922232,-1.6852220885178615,0.7250905907334152,440,1989-02-01,2025-09-01,yoy HPI growth,federal funds change,sum of direct lag coefficients; not dynamic multiplier
+lag_12,-0.5215557072930217,-1.9313999657159266,0.8882885511298833,440,1989-02-01,2025-09-01,yoy HPI growth,federal funds change,sum of direct lag coefficients; not dynamic multiplier
+lag_18,-1.0720540737251365,-2.615208689297067,0.47110054184679395,440,1989-02-01,2025-09-01,yoy HPI growth,federal funds change,sum of direct lag coefficients; not dynamic multiplier
+lag_24,-1.5148446352254563,-3.078700565080953,0.04901129463004028,440,1989-02-01,2025-09-01,yoy HPI growth,federal funds change,sum of direct lag coefficients; not dynamic multiplier
+baseline,-0.019764909370564854,-0.6790017765975236,0.6394719578563939,452,1988-02-01,2025-09-01,yoy HPI growth,federal funds change,HAC 12 months
+treasury,0.32623068893268825,0.1009439519317786,0.5515174259335979,452,1988-02-01,2025-09-01,yoy HPI growth,Treasury yield change,HAC 12 months
+monthly_growth,0.03439846392007134,-0.17288344651837662,0.2416803743585193,453,1988-01-01,2025-09-01,monthly HPI growth,federal funds change,HAC 12 months
+pre_covid,0.5105003078630741,0.16257416956873133,0.8584264461574169,385,1988-02-01,2020-02-01,yoy HPI growth,federal funds change,HAC 12 months
+from_2000,-0.11162733288733166,-1.014408168759623,0.7911535029849597,309,2000-01-01,2025-09-01,yoy HPI growth,federal funds change,HAC 12 months
+fewer_controls,-0.08366805553013701,-0.9181273483952906,0.7507912373350166,456,1988-02-01,2026-01-01,yoy HPI growth,federal funds change,HAC 12 months

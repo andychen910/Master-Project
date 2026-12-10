@@ -1,28 +1,24 @@
-# Analysis and class presentation
+# Revised research-question analysis
 
-From the repository root, install the packages listed in
-`2026 Fall/data_prep/requirements.txt` and run:
+From the repository root install the requirements and run:
 
-```sh
-python3 "2026 Fall/data_prep/prepare_data.py"
-python3 "2026 Fall/data_prep/prepare_monthly.py"
-python3 "2026 Fall/analysis/run_analysis.py"
-python3 "2026 Fall/analysis/create_presentation.py"
-```
+    python3 "2026 Fall/data_prep/prepare_data.py"
+    python3 "2026 Fall/data_prep/prepare_monthly.py"
+    python3 "2026 Fall/analysis/research_questions.py"
+    python3 "2026 Fall/analysis/create_research_presentation.py"
 
-The analysis outputs include model-level and coefficient-level CSV files,
-diagnostics, and figures. `output/master_project_class_presentation.pptx` is
-the English classroom deck, and `output/pdf/master_project_class_presentation.pdf`
-is its PDF export. `output/presentation_notes.md` contains a talk track and
-likely question prompts.
+Export the resulting PPTX to PDF using LibreOffice or PowerPoint. The revised
+presentation, speaking notes, common-sample lag results, robustness table,
+relative state comparisons, joint test and diagnostics are in `output/`.
+For monthly HAC estimation, each specification uses its longest contiguous
+valid sample; the four lag windows use the same 24-lag eligible sample.
+The state model differences each state against Arizona within each quarter,
+with state intercepts and one common lagged HPI coefficient. The covariance
+uses quarter-aggregated scores with a four-quarter Bartlett HAC bandwidth.
+It is asymptotic in time, conditional on seven states and the model. It does
+not identify the national rate main effect. See the notes for qualifications.
 
-Primary monthly results use national year-over-year HPI log growth and
-Newey-West HAC standard errors. Distributed-lag models use 6, 12, 18, and 24
-month windows. The state analysis reports both pooled state fixed-effects
-specifications and a quarter-fixed-effects interaction model. State inference
-is fragile because there are only seven clusters. All findings are
-associational and specification-sensitive; do not interpret them as causal.
-
-The quarterly FRED-QD vintage ends in 2025 Q4. The monthly HPI and FRED-MD
-inputs end in January 2026, and some of the latest macro observations are
-missing. Effective model sample sizes are reported in the generated outputs.
+The older `run_analysis.py`, `create_presentation.py`, and their CSV/PNG model
+outputs are historical and superseded. The original quarter fixed effects
+model incorrectly displayed absolute state slopes, which are not identified.
+Its scripts refuse to run as entry points. Use the revised outputs instead.
