@@ -58,5 +58,3 @@ the seven states. No causal identification strategy is used.
 Question 3 now uses same-quarter means by the sign of the change in the
 quarterly average mortgage rate. It compares 1987 Q1 through 2025 Q4.
 Quarterly HAC intervals use four lags. Q3 is a historical comparison.
-
-The English PDF and PowerPoint are the current presentation. The Traditional Chinese deck and notes are retained as an earlier version.
