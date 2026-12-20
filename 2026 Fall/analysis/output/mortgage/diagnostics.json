@@ -1,0 +1,16 @@
+{
+  "state_joint_chi2": 12.538361554293136,
+  "state_joint_df": 7,
+  "state_joint_p": 0.08418746466241223,
+  "baseline_omitted_months": 2,
+  "diagnostic_block_start": "1988-02-01",
+  "diagnostic_block_end": "2025-09-01",
+  "adf_yoy_p": 0.13527376392424073,
+  "adf_monthly_p": 0.007064715762210052,
+  "ljung_box_p": 4.341626840560878e-172,
+  "breusch_pagan_p": 9.8073499956622e-05,
+  "q1_months": 454,
+  "q2_months": 432,
+  "q3_quarters": 156,
+  "fhfa_release_last_quarter": "2026Q3"
+}
